@@ -42,7 +42,7 @@ public ResponseEntity<User> saveUser(@RequestBody User user){
     public ResponseEntity<User> getUserData(@PathVariable Long id){
        Optional<User> useropt =   userService.getUser(id);
             if (useropt.isPresent()) {
-               return new ResponseEntity(useropt.get(),HttpStatus.OK);
+               return new ResponseEntity<>(useropt.get(),HttpStatus.OK);
              }
            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
      }
