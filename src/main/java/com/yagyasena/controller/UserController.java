@@ -1,7 +1,6 @@
 package com.yagyasena.controller;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,55 +13,53 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.yagyasena.entity.User;
+import com.yagyasena.DTO.CreateUserRequestDto;
+import com.yagyasena.DTO.ResponseUserDTO;
+import com.yagyasena.DTO.UpdateUserRequestDTO;
 import com.yagyasena.service.UserService;
 
 @RestController
-@RequestMapping ("/users")
-public class UserController{
+@RequestMapping("/users")
+public class UserController {
 
-private UserService userService;
+  private UserService userService;
 
-public UserController(UserService userService){
-    this.userService=userService;
+  public UserController(UserService userService) {
+    this.userService = userService;
+  }
+
+  @PostMapping
+  public ResponseEntity<ResponseUserDTO> saveUser(@RequestBody CreateUserRequestDto ceateUserReq) {
+    ResponseUserDTO object = userService.saveUser(ceateUserReq);
+
+    return ResponseEntity.status(HttpStatus.CREATED).body(object);
+
+  }
+
+  @GetMapping("/{id}")
+  public ResponseEntity<ResponseUserDTO> getUserData(@PathVariable Long id) {
+    ResponseUserDTO useropt = userService.getUser(id);
+
+    return ResponseEntity.status(HttpStatus.OK).body(useropt);
+  }
+
+  @GetMapping
+  public ResponseEntity<List<ResponseUserDTO>> getAllUser() {
+    List<ResponseUserDTO> object = userService.getAllUser();
+    return ResponseEntity.status(HttpStatus.OK).body(object);
+  }
+
+  @DeleteMapping("/{id}")
+  public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+    userService.deleteUserById(id);
+    return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+
+  }
+
+  @PutMapping("/{id}")
+  public ResponseEntity<ResponseUserDTO> updateUser(@PathVariable Long id, @RequestBody UpdateUserRequestDTO user) {
+    ResponseUserDTO object = userService.updateUser(user, id);
+    return ResponseEntity.status(HttpStatus.OK).body(object);
+  }
+
 }
-
-@PostMapping
-public ResponseEntity<User> saveUser(@RequestBody User user){
-    User object= userService.saveUser(user);
-    if (object!=null) {
-      return   ResponseEntity.status(HttpStatus.CREATED).build();
-    }
-
-    return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-}
-
-
-    @GetMapping ("/{id}")
-    public ResponseEntity<User> getUserData(@PathVariable Long id){
-       Optional<User> useropt =   userService.getUser(id);
-            if (useropt.isPresent()) {
-               return new ResponseEntity<>(useropt.get(),HttpStatus.OK);
-             }
-           return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-     }
-
-     @GetMapping 
-     public ResponseEntity<List<User>> getAllUser(){
-       List<User> object= userService.getAllUser();
-       return ResponseEntity.status(HttpStatus.OK).body(object);
-     }
-      @DeleteMapping ("/{id}")
-      public ResponseEntity<Void> deleteUser(@PathVariable Long id){
-        userService.deleteUserById(id);
-        return ResponseEntity.status(HttpStatus.OK).build();
-
-      }
-      @PutMapping ("/{id}")
-      public ResponseEntity<User> updateUser(@PathVariable Long id,@RequestBody  User user){
-        User object =userService.updateUser(user, id);
-        return ResponseEntity.status(HttpStatus.OK).body(object);
-      }
-
-    }
-

@@ -1,9 +1,10 @@
 package com.yagyasena.DTO;
 
-public class updateUserDTO{
+public class UpdateUserRequestDTO{
     private String username;
     private String password;
     private String email ;
+    
     public String getUsername() {
         return username;
     }

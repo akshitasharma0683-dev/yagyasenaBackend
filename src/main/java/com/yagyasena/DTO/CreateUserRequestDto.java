@@ -1,6 +1,6 @@
 package com.yagyasena.DTO;
 
-public class createUserDTO{
+public class CreateUserRequestDto{
     private String username;
     private String password;
     private String email ;

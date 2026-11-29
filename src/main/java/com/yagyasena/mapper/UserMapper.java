@@ -3,8 +3,8 @@ package com.yagyasena.mapper;
 import org.springframework.stereotype.Component;
 
 import com.yagyasena.DTO.ResponseUserDTO;
-import com.yagyasena.DTO.createUserDTO;
-import com.yagyasena.DTO.updateUserDTO;
+import com.yagyasena.DTO.CreateUserRequestDto;
+import com.yagyasena.DTO.UpdateUserRequestDTO;
 import com.yagyasena.entity.User;
 @Component 
 public class UserMapper {
@@ -21,7 +21,7 @@ public class UserMapper {
          return response;
     }
 
-    public User toEntity(createUserDTO request){
+    public User toEntity(CreateUserRequestDto request){
         User u = new User();
         u.setUserName(request.getUsername());
         u.setPassword(request.getPassword());
@@ -31,7 +31,7 @@ public class UserMapper {
 
     }
 
-    public void  toEntity(updateUserDTO request, User u) {
+    public void  toEntity(UpdateUserRequestDTO request, User u) {
         if (request.getUsername()!=null) {
             u.setUserName(request.getUsername());
         }
