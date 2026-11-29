@@ -23,7 +23,7 @@ public class UserMapper {
 
     public User toEntity(CreateUserRequestDto request){
         User u = new User();
-        u.setUserName(request.getUsername());
+        u.setUserName(request.getUserName());
         u.setPassword(request.getPassword());
         u.setEmail(request.getEmail());
 
@@ -32,8 +32,8 @@ public class UserMapper {
     }
 
     public void  toEntity(UpdateUserRequestDTO request, User u) {
-        if (request.getUsername()!=null) {
-            u.setUserName(request.getUsername());
+        if (request.getUserName()!=null) {
+            u.setUserName(request.getUserName());
         }
 
         if(request.getPassword()!=null){

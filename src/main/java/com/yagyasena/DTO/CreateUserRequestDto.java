@@ -1,14 +1,16 @@
 package com.yagyasena.DTO;
 
 public class CreateUserRequestDto{
-    private String username;
+    private String userName;
     private String password;
     private String email ;
-    public String getUsername() {
-        return username;
+
+    public String getUserName() {
+        return userName;
     }
-    public void setUsername(String username) {
-        this.username = username;
+
+    public void setUserName(String userName) {
+        this.userName = userName;
     }
     public String getPassword() {
         return password;
@@ -24,7 +26,7 @@ public class CreateUserRequestDto{
     }
     @Override
     public String toString() {
-        return "updateUserDTO [username=" + username + ", password=" + password + ", email=" + email + "]";
+        return "updateUserDTO [userName=" + userName + ", password=" + password + ", email=" + email + "]";
     }
 
     
