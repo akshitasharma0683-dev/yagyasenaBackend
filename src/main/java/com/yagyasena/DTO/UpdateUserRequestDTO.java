@@ -1,8 +1,10 @@
 package com.yagyasena.DTO;
+import jakarta.validation.constraints.Email;
 
 public class UpdateUserRequestDTO{
     private String userName;
     private String password;
+    @Email(message="Enter a valid email")
     private String email ;
     
     public String getUserName() {

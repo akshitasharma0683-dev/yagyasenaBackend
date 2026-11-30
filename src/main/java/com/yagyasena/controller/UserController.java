@@ -1,7 +1,7 @@
 package com.yagyasena.controller;
 
 import java.util.List;
-
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -29,7 +29,7 @@ public class UserController {
   }
 
   @PostMapping
-  public ResponseEntity<ResponseUserDTO> saveUser(@RequestBody CreateUserRequestDto ceateUserReq) {
+  public ResponseEntity<ResponseUserDTO> saveUser(@Valid @RequestBody CreateUserRequestDto ceateUserReq) {
     ResponseUserDTO object = userService.saveUser(ceateUserReq);
 
     return ResponseEntity.status(HttpStatus.CREATED).body(object);
@@ -57,7 +57,7 @@ public class UserController {
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<ResponseUserDTO> updateUser(@PathVariable Long id, @RequestBody UpdateUserRequestDTO user) {
+  public ResponseEntity<ResponseUserDTO> updateUser(@PathVariable Long id,@Valid @RequestBody UpdateUserRequestDTO user) {
     ResponseUserDTO object = userService.updateUser(user, id);
     return ResponseEntity.status(HttpStatus.OK).body(object);
   }
