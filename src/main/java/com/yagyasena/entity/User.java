@@ -35,8 +35,7 @@ public class User{
     @OneToMany(mappedBy = "userID" , fetch = FetchType.LAZY, cascade = CascadeType.REMOVE)
     private List<Contact> contacts = new ArrayList<> ();
 
-    @OneToMany(mappedBy ="userID", fetch  = FetchType.LAZY, cascade = CascadeType.REMOVE)
-    private List<Journal>  journals = new ArrayList<>();
+   
 
     @OneToMany(mappedBy="user_id" , fetch = FetchType.LAZY,  cascade = CascadeType.REMOVE)
     private List<Journey> journeys = new ArrayList<>();
@@ -90,7 +89,7 @@ public class User{
     @Override
     public String toString() {
         return "User [userID=" + userID + ", userName=" + userName + ", email=" + email + ", password=" + password
-                + ", contacts=" + contacts + ", journals=" + journals + ", journeys=" + journeys + ", sos=" + sos + "]";
+                + ", contacts=" + contacts +  ", journeys=" + journeys + ", sos=" + sos + "]";
     }
 
 

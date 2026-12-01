@@ -1,5 +1,6 @@
 package com.yagyasena.entity;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 import jakarta.persistence.Entity;
@@ -8,51 +9,86 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
 
-@Entity 
-public class Contact{
-    @Id 
-    @GeneratedValue (strategy = GenerationType.UUID)
+@Entity
+public class Contact {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID contactID;
-    @ManyToOne 
-    @JoinColumn (name="userID")
-    private User userID;
+    @ManyToOne
+    @JoinColumn(name = "user")
+    private User user;
     private String contactName;
     private String contactNumber;
+    private String email;
+    private LocalDateTime createdAT;
 
-    public Contact(){
+    @PrePersist
+    protected void onCreate() {
+        createdAT = LocalDateTime.now();
+    }
+
+    public Contact() {
 
     }
 
-    public Contact(User userID, String contactName, String contactNumber){
-        this.userID = userID;
-        this.contactName= contactName;
-        this.contactNumber= contactNumber;
+    public Contact(User user, String contactName, String contactNumber, String email, LocalDateTime createdAt) {
+        this.user = user;
+        this.contactName = contactName;
+        this.contactNumber = contactNumber;
+        this.email = email;
+        this.createdAT = createdAt;
     }
 
-    public UUID getContactID(){
+    public LocalDateTime getCreatedAT() {
+        return createdAT;
+    }
+
+    public void setCreatedAT(LocalDateTime createdAT) {
+        this.createdAT = createdAT;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public UUID getContactID() {
         return contactID;
     }
 
-    public void setContactID(UUID contactID){
-        this.contactID= contactID;
+    public void setContactID(UUID contactID) {
+        this.contactID = contactID;
     }
 
-    public String getContactName(){
+    public String getContactName() {
         return contactName;
     }
 
-    public void setContactName(String contactName){
-        this.contactName= contactName;
+    public void setContactName(String contactName) {
+        this.contactName = contactName;
     }
 
-    public String getContactNumber()
-    {
+    public String getContactNumber() {
         return contactNumber;
 
     }
 
-    public void setContactNumber(String contactNumber){
-        this.contactNumber= contactNumber;
+    public void setContactNumber(String contactNumber) {
+        this.contactNumber = contactNumber;
     }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+
 }

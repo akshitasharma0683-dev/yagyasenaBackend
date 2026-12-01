@@ -67,4 +67,18 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(responseObj);
     }
 
+    @ExceptionHandler(ContactNotFoundException.class)
+    public ResponseEntity<ExceptionResponseDto> handleContactNotFound(ContactNotFoundException ex,
+            HttpServletRequest request) {
+
+        ExceptionResponseDto responseObj = new ExceptionResponseDto(
+                LocalDateTime.now(),
+                HttpStatus.NOT_FOUND.value(),
+                HttpStatus.NOT_FOUND.getReasonPhrase(),
+                "Contact Not Found",
+                request.getRequestURI());
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(responseObj);
+    }
+
 }
