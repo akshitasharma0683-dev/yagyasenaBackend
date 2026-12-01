@@ -32,16 +32,17 @@ public class User{
     @Column (nullable = false)
     private String password;
 
-    @OneToMany(mappedBy = "userID" , fetch = FetchType.LAZY, cascade = CascadeType.REMOVE)
+    @OneToMany(mappedBy = "user" , fetch = FetchType.LAZY, cascade = CascadeType.REMOVE)
     private List<Contact> contacts = new ArrayList<> ();
 
    
 
-    @OneToMany(mappedBy="user_id" , fetch = FetchType.LAZY,  cascade = CascadeType.REMOVE)
+    @OneToMany(mappedBy = "user_id")
     private List<Journey> journeys = new ArrayList<>();
-    @OneToMany(mappedBy="userid" , fetch = FetchType.LAZY,  cascade = CascadeType.REMOVE)
 
+    @OneToMany(mappedBy = "userid")
     private List<SOS> sos = new ArrayList<>();
+
 
     public User(){
         

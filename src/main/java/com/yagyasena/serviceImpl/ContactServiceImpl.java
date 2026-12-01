@@ -94,9 +94,9 @@ public class ContactServiceImpl implements ContactService {
 
     @Override
     public List<ContactResponseDto> getAllContacts(UUID userid) {
-        User user = userRepo.findById(userid).orElseThrow(
+       userRepo.findById(userid).orElseThrow(
                 () -> new UserNotFoundException("User not found"));
-        List<Contact> lst = contactRepo.findByUserID_UserID(userid);
+        List<Contact> lst = contactRepo.findByUser_UserID(userid);
 
         return mapper.contactListToDto(lst);
 

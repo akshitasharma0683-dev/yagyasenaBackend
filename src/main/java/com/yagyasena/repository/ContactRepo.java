@@ -10,5 +10,5 @@ import org.springframework.stereotype.Repository;
 import com.yagyasena.entity.Contact;
 @Repository 
 public interface ContactRepo extends JpaRepository<Contact, UUID> {
-    List<Contact> findByUserID_UserID(UUID userid);
+    List<Contact> findByUser_UserID(UUID userID);    
 }
