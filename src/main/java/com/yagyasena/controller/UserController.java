@@ -1,6 +1,8 @@
 package com.yagyasena.controller;
 
 import java.util.List;
+import java.util.UUID;
+
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,7 +39,7 @@ public class UserController {
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<ResponseUserDTO> getUserData(@PathVariable Long id) {
+  public ResponseEntity<ResponseUserDTO> getUserData(@PathVariable UUID id) {
     ResponseUserDTO useropt = userService.getUser(id);
 
     return ResponseEntity.status(HttpStatus.OK).body(useropt);
@@ -50,14 +52,15 @@ public class UserController {
   }
 
   @DeleteMapping("/{id}")
-  public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+  public ResponseEntity<Void> deleteUser(@PathVariable UUID id) {
     userService.deleteUserById(id);
     return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
 
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<ResponseUserDTO> updateUser(@PathVariable Long id,@Valid @RequestBody UpdateUserRequestDTO user) {
+  public ResponseEntity<ResponseUserDTO> updateUser(@PathVariable UUID id,
+      @Valid @RequestBody UpdateUserRequestDTO user) {
     ResponseUserDTO object = userService.updateUser(user, id);
     return ResponseEntity.status(HttpStatus.OK).body(object);
   }

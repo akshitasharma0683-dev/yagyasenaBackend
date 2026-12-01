@@ -3,6 +3,7 @@ package com.yagyasena.entity;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -18,9 +19,11 @@ import jakarta.persistence.Table;
 @Table(name = "app_users")
 
 public class User{
-    @Id 
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long userID;
+   
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID userID;
 
     @Column (nullable = false)
     private String userName;
@@ -52,10 +55,10 @@ public class User{
 
     }
      
-    public Long getUserID(){
+    public UUID getUserID(){
         return userID;
     }
-    public void setUserID(Long userID){
+    public void setUserID(UUID userID){
         this.userID = userID;
     }
 

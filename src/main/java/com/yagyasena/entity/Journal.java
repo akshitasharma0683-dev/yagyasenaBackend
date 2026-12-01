@@ -1,5 +1,7 @@
 package com.yagyasena.entity;
 
+import java.util.UUID;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -10,8 +12,8 @@ import jakarta.persistence.ManyToOne;
 @Entity 
 public class Journal{
     @Id 
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
-    private Long journalID;
+    @GeneratedValue (strategy = GenerationType.UUID)
+    private UUID journalID;
     @ManyToOne 
     @JoinColumn (name = "userID")
     private User userID;
@@ -32,11 +34,11 @@ public class Journal{
         this.thought= thought;
             }
     
-    public Long getJournalID(){
+    public UUID getJournalID(){
         return journalID;
     }
 
-    public void setJournalID(Long journalID){
+    public void setJournalID(UUID journalID){
         this.journalID= journalID;
     }
 

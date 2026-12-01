@@ -1,16 +1,18 @@
     package com.yagyasena.DTO;
 
+import java.util.UUID;
+
 public class ResponseUserDTO{
 
-    private Long userID;
+    private UUID userID;
     private String username;    
     private String email ;
 
 
-    public Long getUserID() {
+    public UUID getUserID() {
         return userID;
     }
-    public void setUserID(Long userID) {
+    public void setUserID(UUID userID) {
         this.userID = userID;
     }
     public String getUsername() {
