@@ -1,3 +1,4 @@
+
 package com.yagyasena.entity;
 
 import java.time.LocalDateTime;
@@ -11,38 +12,55 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
 
 @Entity
 public class SOS {
+
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID SosID;
+    private UUID sosID;
+
     @ManyToOne
-    @JoinColumn(name = "user")
+    @JoinColumn(name = "user", nullable = false)
     private User user;
+
     @ManyToOne
-    @JoinColumn(name = "journey")
+    @JoinColumn(name = "journey", nullable = true)
     private Journey journey;
 
-    private Double latitute;
-    private Double longitute;
+    private Double latitude;
+    private Double longitude;
     private LocalDateTime triggeredAt;
-    @Enumerated(EnumType.STRING)
-    private SOSStatus Status = SOSStatus.TRIGGERED;
 
-    public SOS(User user, Journey journey, Double latitute, Double longitute, LocalDateTime triggeredAt,
-            SOSStatus status) {
-        this.user = user;
-        this.journey = journey;
-        this.latitute = latitute;
-        this.longitute = longitute;
-        this.triggeredAt = triggeredAt;
-        Status = status;
-    }
+    @Enumerated(EnumType.STRING)
+    private SOSStatus status = SOSStatus.TRIGGERED;
 
     public SOS() {
     }
-    
+
+    public SOS(User user, Journey journey, Double latitude, Double longitude) {
+        this.user = user;
+        this.journey = journey;
+        this.latitude = latitude;
+        this.longitude = longitude;
+    }
+
+    @PrePersist
+    public void onCreate() {
+        if (triggeredAt == null) {
+            triggeredAt = LocalDateTime.now();
+        }
+    }
+
+    public UUID getSosID() {
+        return sosID;
+    }
+
+    public void setSosID(UUID sosID) {
+        this.sosID = sosID;
+    }
+
     public User getUser() {
         return user;
     }
@@ -59,20 +77,20 @@ public class SOS {
         this.journey = journey;
     }
 
-    public Double getLatitute() {
-        return latitute;
+    public Double getLatitude() {
+        return latitude;
     }
 
-    public void setLatitute(Double latitute) {
-        this.latitute = latitute;
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
     }
 
-    public Double getLongitute() {
-        return longitute;
+    public Double getLongitude() {
+        return longitude;
     }
 
-    public void setLongitute(Double longitute) {
-        this.longitute = longitute;
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
     }
 
     public LocalDateTime getTriggeredAt() {
@@ -84,19 +102,10 @@ public class SOS {
     }
 
     public SOSStatus getStatus() {
-        return Status;
+        return status;
     }
 
     public void setStatus(SOSStatus status) {
-        Status = status;
+        this.status = status;
     }
-
-    public UUID getSosID() {
-        return SosID;
-    }
-
-    public void setSosID(UUID sosID) {
-        SosID = sosID;
-    }
-
 }
