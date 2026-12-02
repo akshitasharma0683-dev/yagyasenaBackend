@@ -25,8 +25,8 @@ public class Journey {
     @JoinColumn (name = "user")
     private User user;
     private String destination;
-    private LocalDateTime starttime;
-    private LocalDateTime endtime;
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
     @Enumerated (EnumType.STRING)
     private JourneyStatus status =JourneyStatus.ACTIVE;
 
@@ -35,52 +35,67 @@ public class Journey {
     @OneToMany(mappedBy = "journey", fetch = FetchType.LAZY) 
 
     private List<SOS> sos = new ArrayList<>();
-
-   public  Journey(){
-
+    public Journey() {
     }
-
-    public Journey(User user, String destination, LocalDateTime starttime, LocalDateTime endtime){
-        this.user= user;
-        this.destination=destination;
-        this.starttime=starttime;
-        this.endtime=endtime;
+    public Journey(User user, String destination, LocalDateTime startTime, LocalDateTime endTime, JourneyStatus status,
+            List<Location> location, List<SOS> sos) {
+        this.user = user;
+        this.destination = destination;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.status = status;
+        this.location = location;
+        this.sos = sos;
     }
-
-    public User getUser(){
+    public UUID getJourneyID() {
+        return journeyID;
+    }
+    public void setJourneyID(UUID journeyID) {
+        this.journeyID = journeyID;
+    }
+    public User getUser() {
         return user;
     }
-
-    public void setUser(User user){
-        this.user=user;
+    public void setUser(User user) {
+        this.user = user;
     }
-
-    public String getDestination(){
+    public String getDestination() {
         return destination;
     }
-
-    public void setDestination(String destination){
-        this.destination=destination;
+    public void setDestination(String destination) {
+        this.destination = destination;
     }
-
-    public LocalDateTime getStartTime(){
-        return starttime;
+    public LocalDateTime getstartTime() {
+        return startTime;
     }
-    public void setStartTime(LocalDateTime starttime){
-        this.starttime=starttime;
+    public void setstartTime(LocalDateTime startTime) {
+        this.startTime = startTime;
     }
-
-    public LocalDateTime getEndTime(){
-        return endtime;
+    public LocalDateTime getendTime() {
+        return endTime;
     }
-    public void setEndTime(LocalDateTime endtime){
-        this.endtime=endtime;
+    public void setendTime(LocalDateTime endTime) {
+        this.endTime = endTime;
     }
-    public JourneyStatus getstatus(){
+    public JourneyStatus getStatus() {
         return status;
     }
-    public void setstatus(JourneyStatus status){
-        this.status=status;
+    public void setStatus(JourneyStatus status) {
+        this.status = status;
     }
+    public List<Location> getLocation() {
+        return location;
+    }
+    public void setLocation(List<Location> location) {
+        this.location = location;
+    }
+    public List<SOS> getSos() {
+        return sos;
+    }
+    public void setSos(List<SOS> sos) {
+        this.sos = sos;
+    }
+
+   
 
 }
