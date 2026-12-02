@@ -22,17 +22,17 @@ public class Journey {
     @GeneratedValue (strategy = GenerationType.UUID)
     private UUID journeyID;
     @ManyToOne 
-    @JoinColumn (name = "user_id")
-    private User user_id;
+    @JoinColumn (name = "user")
+    private User user;
     private String destination;
     private LocalDateTime starttime;
     private LocalDateTime endtime;
     @Enumerated (EnumType.STRING)
-    private JourneyStatus jstatus =JourneyStatus.ACTIVE;
+    private JourneyStatus status =JourneyStatus.ACTIVE;
 
     @OneToMany(mappedBy = "journey", fetch = FetchType.LAZY, cascade = CascadeType.REMOVE) 
     private List<Location> location = new ArrayList<>(); 
-    @OneToMany(mappedBy = "jID", fetch = FetchType.LAZY) 
+    @OneToMany(mappedBy = "journey", fetch = FetchType.LAZY) 
 
     private List<SOS> sos = new ArrayList<>();
 
@@ -40,19 +40,19 @@ public class Journey {
 
     }
 
-    public Journey(User user_id, String destination, LocalDateTime starttime, LocalDateTime endtime){
-        this.user_id= user_id;
+    public Journey(User user, String destination, LocalDateTime starttime, LocalDateTime endtime){
+        this.user= user;
         this.destination=destination;
         this.starttime=starttime;
         this.endtime=endtime;
     }
 
     public User getUser(){
-        return user_id;
+        return user;
     }
 
-    public void setUser(User user_id){
-        this.user_id=user_id;
+    public void setUser(User user){
+        this.user=user;
     }
 
     public String getDestination(){
@@ -76,11 +76,11 @@ public class Journey {
     public void setEndTime(LocalDateTime endtime){
         this.endtime=endtime;
     }
-    public JourneyStatus getJstatus(){
-        return jstatus;
+    public JourneyStatus getstatus(){
+        return status;
     }
-    public void setJstatus(JourneyStatus jstatus){
-        this.jstatus=jstatus;
+    public void setstatus(JourneyStatus status){
+        this.status=status;
     }
 
 }

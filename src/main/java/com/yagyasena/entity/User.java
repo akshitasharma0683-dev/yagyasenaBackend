@@ -37,10 +37,10 @@ public class User{
 
    
 
-    @OneToMany(mappedBy = "user_id")
+    @OneToMany(mappedBy = "user")
     private List<Journey> journeys = new ArrayList<>();
 
-    @OneToMany(mappedBy = "userid")
+    @OneToMany(mappedBy = "user")
     private List<SOS> sos = new ArrayList<>();
 
 

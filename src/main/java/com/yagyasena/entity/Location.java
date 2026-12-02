@@ -13,29 +13,40 @@ import jakarta.persistence.ManyToOne;
 public class Location {
     @Id 
     @GeneratedValue (strategy = GenerationType.UUID)
-    private UUID LocationID;
+    private UUID locationID;
     @ManyToOne 
     @JoinColumn (name= "journey")
     private Journey journey;
     private Double longitute;
     private Double latitude;
     private LocalDateTime recordedAT;
+    private Double accuracy;
 
     
 
     public Location() {
     }
-    public Location(Journey journey, Double longitute, Double latitude, LocalDateTime recordedAT) {
+    public Location(Journey journey, Double longitute, Double latitude, LocalDateTime recordedAT, Double accuracy) {
         this.journey = journey;
         this.longitute = longitute;
         this.latitude = latitude;
         this.recordedAT = recordedAT;
+        this.accuracy=accuracy;
     }
-    public UUID getLocationID() {
-        return LocationID;
+
+    
+    
+    public Double getAccuracy() {
+        return accuracy;
     }
-    public void setLocationID(UUID locationID) {
-        LocationID = locationID;
+    public void setAccuracy(Double accuracy) {
+        this.accuracy = accuracy;
+    }
+    public UUID getlocationID() {
+        return locationID;
+    }
+    public void setlocationID(UUID locationID) {
+        locationID = locationID;
     }
     public Journey getJourney() {
         return journey;
