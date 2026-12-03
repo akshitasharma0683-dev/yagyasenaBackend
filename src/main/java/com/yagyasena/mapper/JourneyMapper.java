@@ -7,12 +7,13 @@ import com.yagyasena.DTO.JourneyResponseDTO;
 import com.yagyasena.entity.*;
 @Component 
 public class JourneyMapper {
-    public Journey toEntity(JourneyRequestDTO dto) {
+    public Journey toEntity(JourneyRequestDTO dto, User user) {
         Journey journey = new Journey();
 
         journey.setDestination(dto.getDestination());
         journey.setendTime(dto.getendTime());
         journey.setstartTime(dto.getstartTime());
+        journey.setUser(user);
         return journey;
     }
 

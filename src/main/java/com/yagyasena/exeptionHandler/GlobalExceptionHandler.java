@@ -1,5 +1,6 @@
 package com.yagyasena.exeptionHandler;
 
+import java.nio.file.AccessDeniedException;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
@@ -9,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import com.yagyasena.DTO.JourneyResponseDTO;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -81,4 +84,43 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(responseObj);
     }
 
+    @ExceptionHandler(JourneyAlreadyActiveException.class)
+    public ResponseEntity<ExceptionResponseDto> handlerJourneyAlreadyActiveException(JourneyAlreadyActiveException ex, HttpServletRequest request){
+        ExceptionResponseDto responseObj = new ExceptionResponseDto(
+                LocalDateTime.now(),
+                HttpStatus.CONFLICT.value(),
+                HttpStatus.CONFLICT.getReasonPhrase(),
+                "Journey alrery active ",
+                request.getRequestURI());
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(responseObj);
+    }
+
+    @ExceptionHandler(JourneyNotfoundException.class)
+    public ResponseEntity<ExceptionResponseDto> handlerJourneyNotfoundException(
+            JourneyNotfoundException ex,
+            HttpServletRequest request) {
+        ExceptionResponseDto responseObj = new ExceptionResponseDto(
+                LocalDateTime.now(),
+                HttpStatus.NOT_FOUND.value(),
+                HttpStatus.NOT_FOUND.getReasonPhrase(),
+                "Journey not exist ",
+                request.getRequestURI());
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(responseObj);
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+public ResponseEntity<ExceptionResponseDto> handleAccessDenied(
+        AccessDeniedException ex, HttpServletRequest request) {
+                ExceptionResponseDto responseObj = new ExceptionResponseDto(
+                        LocalDateTime.now(),
+                        HttpStatus.FORBIDDEN.value(),
+                        HttpStatus.FORBIDDEN.getReasonPhrase(),
+                        "Journey not exist ",
+                        request.getRequestURI());
+
+    return ResponseEntity.status(HttpStatus.FORBIDDEN)
+            .body(responseObj);
+}
 }
