@@ -15,7 +15,7 @@ import com.yagyasena.exeptionHandler.JourneyNotfoundException;
 import com.yagyasena.exeptionHandler.UserNotFoundException;
 import com.yagyasena.mapper.JourneyMapper;
 import com.yagyasena.repository.JourneyRepo;
-import com.yagyasena.repository.SosRepo;
+import com.yagyasena.repository.SOSRepo;
 import com.yagyasena.repository.UserRepo;
 import com.yagyasena.service.JourneyService;
 import com.yagyasena.entity.Journey;
@@ -30,9 +30,9 @@ public class JourneyServiceImpl implements JourneyService {
     private final JourneyRepo journeyRepo;
     private final JourneyMapper mapper;
     private final UserRepo userRepo;
-    private final SosRepo sosRepo;
+    private final SOSRepo sosRepo;
 
-    public JourneyServiceImpl(JourneyRepo journeyRepo, JourneyMapper mapper, UserRepo userRepo, SosRepo sosRepo) {
+    public JourneyServiceImpl(JourneyRepo journeyRepo, JourneyMapper mapper, UserRepo userRepo, SOSRepo sosRepo) {
         this.journeyRepo = journeyRepo;
         this.mapper = mapper;
         this.userRepo = userRepo;

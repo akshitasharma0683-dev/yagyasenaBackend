@@ -1,0 +1,809 @@
+# Yagyasena
+## Personal Journey Tracking and Emergency SOS System
+
+**Project Type:** Full-Stack Safety and Journey Tracking Application  
+**Backend:** Java 21, Spring Boot, Spring Data JPA, Hibernate  
+**Database:** PostgreSQL 17  
+**API Architecture:** RESTful APIs  
+**Authentication:** Spring Security and JWT (planned)  
+**Project Status:** Backend development in progress
+
+---
+
+# 1. Project Overview
+
+Yagyasena is a personal safety and journey-tracking application designed to help users record their journeys, maintain emergency contacts, track geographical locations, and trigger emergency SOS events.
+
+The application is designed around a simple idea: users should be able to track their journeys and have access to an emergency mechanism that records their location and journey context.
+
+The backend provides REST APIs for managing users, emergency contacts, journeys, GPS location records, and SOS events.
+
+The system uses a relational database to maintain relationships between users and their activities. Each GPS update is stored as a separate record, allowing the application to maintain a historical journey trail.
+
+An SOS event can also be created independently of an active journey, ensuring that emergency information can be recorded even when journey tracking is not running.
+
+# 2. Problem Statement
+
+People may travel alone or through unfamiliar locations without having a convenient way to share their journey information or communicate an emergency.
+
+Some common problems include:
+
+- Difficulty sharing journey progress.
+- Lack of a structured emergency contact system.
+- No centralized record of journey locations.
+- Difficulty preserving emergency location information.
+- Dependence on an active journey for emergency reporting.
+
+Yagyasena aims to address these problems through a centralized journey management and emergency event recording system.
+
+# 3. Project Objectives
+
+The primary objectives are:
+
+1. Provide user registration and management.
+2. Allow users to maintain emergency contacts.
+3. Allow users to create and manage journeys.
+4. Maintain GPS location history for each journey.
+5. Allow users to trigger SOS events.
+6. Preserve SOS information independently of journey deletion.
+7. Protect user information through authentication and authorization.
+8. Provide structured REST APIs for frontend integration.
+
+# 4. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Java 21 | Backend programming language |
+| Spring Boot | Application framework |
+| Spring Web | REST API development |
+| Spring Data JPA | Database operations |
+| Hibernate | ORM and entity management |
+| PostgreSQL 17 | Relational database |
+| Maven | Dependency and build management |
+| Jakarta Validation | Request validation |
+| Postman | API testing |
+| VS Code | Development environment |
+| Git and GitHub | Version control |
+
+### Planned security technologies
+
+- Spring Security
+- JWT authentication
+- BCrypt password hashing
+- Role-based or permission-based authorization, if required
+
+# 5. System Architecture
+
+Yagyasena follows a layered architecture.
+
+The application separates HTTP request handling, business logic, database access, entity-to-DTO conversion, and persistence.
+
+## 5.1 Architecture layers
+
+**Controller Layer**
+
+Responsible for:
+- Receiving HTTP requests.
+- Reading path variables and query parameters.
+- Validating request bodies.
+- Calling service methods.
+- Returning appropriate HTTP responses.
+
+**Service Layer**
+
+Responsible for:
+- Implementing business logic.
+- Checking resource ownership.
+- Enforcing journey status rules.
+- Managing application workflows.
+- Coordinating repository operations.
+
+**Repository Layer**
+
+Responsible for:
+- Database access.
+- Saving entities.
+- Retrieving records.
+- Executing derived queries.
+
+**Entity Layer**
+
+Contains JPA entities representing database tables and their relationships.
+
+**DTO Layer**
+
+Contains request and response objects used by REST APIs. Entities are not directly exposed through API responses.
+
+**Mapper Layer**
+
+Converts request DTOs into entities and entities into response DTOs.
+
+**Exception Handler Layer**
+
+Handles application exceptions centrally and returns structured error responses.
+
+## 5.2 Request flow
+
+Frontend → Controller → Service → Repository → PostgreSQL
+
+The response follows the reverse direction:
+
+PostgreSQL → Repository → Service → Mapper → Controller → Frontend
+
+# 6. Project Package Structure
+
+The current package organization follows this structure:
+
+```text
+com.yagyasena
+│
+├── controller
+│   ├── UserController.java
+│   ├── ContactController.java
+│   ├── JourneyController.java
+│   ├── LocationController.java
+│   └── SOSController.java
+│
+├── entity
+│   ├── User.java
+│   ├── Contact.java
+│   ├── Journey.java
+│   ├── Location.java
+│   ├── SOS.java
+│   ├── JourneyStatus.java
+│   └── SOSStatus.java
+│
+├── repository
+│   ├── UserRepo.java
+│   ├── ContactRepo.java
+│   ├── JourneyRepo.java
+│   ├── LocationRepo.java
+│   └── SOSRepo.java
+│
+├── service
+│   ├── UserService.java
+│   ├── ContactService.java
+│   ├── JourneyService.java
+│   ├── LocationService.java
+│   └── SOSService.java
+│
+├── serviceImpl
+│   ├── UserServiceImpl.java
+│   ├── ContactServiceImpl.java
+│   ├── JourneyServiceImpl.java
+│   ├── LocationServiceImpl.java
+│   └── SOSServiceImpl.java
+│
+├── mapper
+│   ├── UserMapper.java
+│   ├── ContactMapper.java
+│   ├── JourneyMapper.java
+│   ├── LocationMapper.java
+│   └── SOSMapper.java
+│
+├── DTO
+│   ├── CreateUserRequestDto.java
+│   ├── UpdateUserRequestDTO.java
+│   ├── ResponseUserDTO.java
+│   ├── ContactRequestDto.java
+│   ├── ContactResponseDto.java
+│   ├── JourneyRequestDTO.java
+│   ├── JourneyResponseDTO.java
+│   ├── LocationRequestDto.java
+│   ├── LocationResponseDto.java
+│   ├── SOSRequestDto.java
+│   └── SOSResponseDto.java
+│
+└── exeptionHandler
+    ├── AccessDeniedException.java
+    ├── ContactNotFoundException.java
+    ├── ExceptionResponseDto.java
+    ├── GlobalExceptionHandler.java
+    ├── JourneyAlreadyActiveException.java
+    ├── JourneyNotActiveException.java
+    ├── JourneyNotfoundException.java
+    ├── UserNotFoundException.java
+    └── ValidationExceptionDto.java
+```
+
+
+# 7. Database Design
+
+Yagyasena uses PostgreSQL with Hibernate/JPA for object-relational mapping.
+
+UUID values are used as primary keys for the main entities.
+
+## 7.1 User entity
+
+Represents a registered application user.
+
+Main attributes:
+
+| Attribute | Description |
+|---|---|
+| userID | Unique user identifier |
+| userName | User name |
+| email | User email |
+| password | User password credential |
+
+Relationships:
+
+- One User can have multiple Contacts.
+- One User can have multiple Journeys.
+- One User can have multiple SOS events.
+
+The password must be hashed before production deployment.
+
+## 7.2 Contact entity
+
+Stores emergency contact information associated with a user.
+
+Main attributes:
+
+| Attribute | Description |
+|---|---|
+| contactID | Unique contact identifier |
+| contactName | Contact name |
+| contactNumber | Contact phone number |
+| email | Contact email |
+| createdAt | Contact creation time |
+| user | Associated User |
+
+Relationship:
+
+Many Contacts belong to one User.
+
+## 7.3 Journey entity
+
+Represents a journey created by a user.
+
+Main attributes:
+
+| Attribute | Description |
+|---|---|
+| journeyID | Unique journey identifier |
+| destination | Journey destination |
+| startTime | Journey creation/start time |
+| endTime | Journey completion or cancellation time |
+| status | Current journey status |
+| user | Journey owner |
+
+Journey status values:
+
+- ACTIVE
+- COMPLETED
+- CANCELLED
+
+Relationships:
+
+- Many Journeys belong to one User.
+- One Journey can have multiple Location records.
+- One Journey can have multiple SOS events.
+
+### Journey business rules
+
+1. A user can have only one ACTIVE journey at a time.
+2. A new journey starts with ACTIVE status.
+3. Completing a journey changes its status to COMPLETED.
+4. Cancelling a journey changes its status to CANCELLED.
+5. A completed or cancelled journey cannot receive new GPS location records.
+6. An ACTIVE journey cannot be deleted.
+7. Deleting a completed or cancelled journey also deletes its associated Location records.
+8. Associated SOS records must be preserved, with their journey reference set to null.
+
+## 7.4 Location entity
+
+Stores geographical coordinates recorded during a journey.
+
+Main attributes:
+
+| Attribute | Description |
+|---|---|
+| locationID | Unique location identifier |
+| latitude | GPS latitude |
+| longitude | GPS longitude |
+| accuracy | GPS accuracy in meters |
+| recordedAt | Time when the location was recorded |
+| journey | Associated Journey |
+
+Relationship:
+
+Many Location records belong to one Journey.
+
+### Location management rules
+
+- Every GPS update creates a new database record.
+- Existing location records are not overwritten.
+- The backend generates the recordedAt timestamp.
+- Only the owner of the journey can add or retrieve its locations.
+- Locations can only be added to ACTIVE journeys.
+- Location records are returned in chronological order.
+- Deleting a Journey deletes its associated Location records.
+
+## 7.5 SOS entity
+
+Represents an emergency event triggered by a user.
+
+Main attributes:
+
+| Attribute | Description |
+|---|---|
+| sosID | Unique SOS identifier |
+| latitude | Emergency latitude |
+| longitude | Emergency longitude |
+| triggeredAt | SOS creation timestamp |
+| status | Current SOS status |
+| user | User who triggered SOS |
+| journey | Associated Journey, optional |
+
+SOS status values:
+
+- TRIGGERED
+- ACKNOWLEDGED
+- RESOLVED
+- CANCELLED
+
+Relationships:
+
+- Many SOS events belong to one User.
+- Many SOS events may be associated with one Journey.
+- Journey association is optional.
+
+### SOS business rules
+
+1. A user can trigger SOS without an active journey.
+2. SOS can optionally be linked to a journey.
+3. An SOS event must belong to a user.
+4. A user cannot associate an SOS event with another user's journey.
+5. The backend generates the triggeredAt timestamp.
+6. SOS status defaults to TRIGGERED.
+7. SOS records must remain available even if their associated journey is deleted.
+8. Deleting a Journey must not delete SOS records.
+
+# 8. Entity Relationship Overview
+
+```text
+                 USER
+                  |
+       +----------+----------+
+       |          |          |
+       |          |          |
+     CONTACT   JOURNEY      SOS
+                  |          |
+             +----+          |
+             |               |
+          LOCATION           |
+                             |
+              SOS can optionally
+              reference JOURNEY
+```
+
+Relationship summary:
+
+| Parent | Child | Relationship |
+|---|---|---|
+| User | Contact | One-to-Many |
+| User | Journey | One-to-Many |
+| User | SOS | One-to-Many |
+| Journey | Location | One-to-Many |
+| Journey | SOS | One-to-Many, optional on SOS side |
+
+# 9. Backend Modules
+
+## 9.1 User Management
+
+Purpose: Manage application users.
+
+Operations:
+
+| HTTP Method | Operation |
+|---|---|
+| POST | Create user |
+| GET | Get user information |
+| PUT | Update user |
+| DELETE | Delete user |
+
+Key implementation details:
+
+- UUID-based user identification.
+- Request and response DTOs.
+- User entity mapping.
+- Repository-based persistence.
+- Password hashing is planned for the security phase.
+
+## 9.2 Contact Management
+
+Purpose: Allow users to maintain emergency contacts.
+
+Operations:
+
+- Add contact.
+- Retrieve contacts belonging to a user.
+- Update contact information.
+- Delete a contact.
+
+Important rule: A user must not access or modify another user's contacts.
+
+## 9.3 Journey Management
+
+Purpose: Manage user journeys and their lifecycle.
+
+Operations:
+
+- Create journey.
+- Get journey by ID.
+- Get all journeys belonging to a user.
+- Complete journey.
+- Cancel journey.
+- Delete journey.
+
+Important implementation details:
+
+- Journey ownership validation.
+- One active journey per user.
+- Journey status validation.
+- Automatic start and end timestamps.
+- Transactional deletion to preserve SOS records.
+
+## 9.4 Location Management
+
+Purpose: Store and retrieve journey GPS history.
+
+Operations:
+
+- Save a GPS update.
+- Retrieve all locations for a journey.
+
+Location updates are stored as individual records, allowing a journey to maintain its geographical history.
+
+The frontend is expected to obtain coordinates through browser or device geolocation and send them to the backend.
+
+## 9.5 SOS Management
+
+Purpose: Record emergency events and their location information.
+
+Planned API operations:
+
+- Trigger SOS.
+- Retrieve an SOS event.
+- Retrieve a user's SOS history.
+
+Important implementation details:
+
+- SOS can exist independently of a journey.
+- User ownership is validated.
+- Journey ownership is validated when a journey ID is provided.
+- Emergency coordinates are stored directly in the SOS record.
+- SOS history is ordered newest first.
+
+The SOS service and controller implementation have been drafted. Their final integration and testing status must be verified in the repository.
+
+# 10. REST API Documentation
+
+Base URL:
+
+```text
+http://localhost:8080
+```
+
+The following endpoints describe the current API design. Confirm the exact route mappings against the controllers before publishing.
+
+## 10.1 User APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /user | Register user |
+| GET | /user/{userID} | Retrieve user |
+| PUT | /user/{userID} | Update user |
+| DELETE | /user/{userID} | Delete user |
+
+## 10.2 Contact APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /contact | Create contact |
+| GET | /contact | Retrieve user contacts |
+| GET | /contact/{contactID} | Retrieve one contact |
+| PUT | /contact/{contactID} | Update contact |
+| DELETE | /contact/{contactID} | Delete contact |
+
+## 10.3 Journey APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /journey | Create journey |
+| GET | /journey | Retrieve user journeys |
+| GET | /journey/{journeyID} | Retrieve one journey |
+| PATCH | /journey/{journeyID}/complete | Complete journey |
+| PATCH | /journey/{journeyID}/cancel | Cancel journey |
+| DELETE | /journey/{journeyID} | Delete journey |
+
+## 10.4 Location APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /journey/{journeyID}/locations | Save GPS update |
+| GET | /journey/{journeyID}/locations | Retrieve journey location history |
+
+Example request:
+
+```http
+POST /journey/{journeyID}/locations?userID={userID}
+Content-Type: application/json
+```
+
+```json
+{
+  "latitude": 22.7196,
+  "longitude": 75.8577,
+  "accuracy": 10.5
+}
+```
+
+## 10.5 SOS APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /sos | Trigger SOS |
+| GET | /sos | Retrieve user SOS history |
+| GET | /sos/{sosID} | Retrieve one SOS event |
+
+Example request:
+
+```http
+POST /sos?userID={userID}
+Content-Type: application/json
+```
+
+```json
+{
+  "journeyID": null,
+  "latitude": 22.7196,
+  "longitude": 75.8577
+}
+```
+
+# 11. Exception Handling
+
+Yagyasena uses centralized exception handling through `GlobalExceptionHandler`.
+
+The objective is to return consistent error responses instead of exposing raw Java or Hibernate exceptions.
+
+## 11.1 Custom exceptions
+
+The project includes custom exceptions for:
+
+- UserNotFoundException
+- ContactNotFoundException
+- JourneyNotfoundException
+- JourneyNotActiveException
+- JourneyAlreadyActiveException
+- AccessDeniedException
+
+Additional exception classes, such as SOSNotFoundException, can be added as the SOS module is finalized.
+
+## 11.2 HTTP status codes
+
+| HTTP Status | Meaning | Example |
+|---|---|---|
+| 200 | OK | Successful GET or PATCH |
+| 201 | Created | User, journey, or SOS created |
+| 204 | No Content | Successful deletion |
+| 400 | Bad Request | Invalid request body |
+| 403 | Forbidden | Accessing another user's resource |
+| 404 | Not Found | User or journey does not exist |
+| 409 | Conflict | Journey is not active or another active journey exists |
+| 500 | Internal Server Error | Unexpected server error |
+
+## 11.3 Standard error response
+
+Example:
+
+```json
+{
+  "timestamp": "2026-12-06T18:35:13",
+  "statusCode": 409,
+  "error": "Conflict",
+  "message": "Location can only be added to an active journey",
+  "path": "/journey/{journeyID}/locations"
+}
+```
+
+# 12. Validation and Data Integrity
+
+The backend should validate incoming request data before processing it.
+
+Examples:
+
+- Email should have a valid format.
+- Required user fields should not be null.
+- Latitude must be between -90 and 90.
+- Longitude must be between -180 and 180.
+- GPS accuracy must be non-negative.
+- A journey ID must refer to an existing journey.
+- A user must own the resource they are accessing.
+
+Database constraints and JPA relationships provide additional data-integrity protection.
+
+# 13. Transaction Management
+
+Spring's `@Transactional` is used where multiple database operations must be treated as one logical operation.
+
+An important example is Journey deletion.
+
+When a Journey is deleted:
+
+1. Its associated SOS records are retrieved.
+2. Each SOS record's Journey reference is set to null.
+3. The updated SOS records are saved.
+4. The Journey is deleted.
+5. Associated Location records are removed through the configured cascade.
+
+These operations should execute within a transaction to prevent partial updates.
+
+# 14. Security Design
+
+Authentication and authorization are planned for the next development phase.
+
+The intended implementation includes:
+
+### Password security
+
+- Use BCrypt password hashing.
+- Never store plain-text passwords.
+- Never return passwords in API response DTOs.
+
+### JWT authentication
+
+- Authenticate users using their credentials.
+- Generate JWT tokens after successful authentication.
+- Validate tokens for protected API requests.
+- Extract the authenticated user's identity from the token.
+
+### Authorization
+
+The backend must ensure:
+
+- Users can access only their own journeys.
+- Users can access only their own contacts.
+- Users can access only their own SOS events.
+- Users cannot submit GPS updates to another user's journey.
+
+The current development APIs temporarily accept user IDs as query parameters. Once JWT is implemented, the authenticated user's identity should come from the security context rather than being trusted from a frontend parameter.
+
+# 15. Frontend and GPS Integration
+
+The backend is designed to receive GPS coordinates from a frontend application.
+
+The expected workflow is:
+
+1. User creates a journey.
+2. Frontend requests location permission.
+3. Device or browser obtains GPS coordinates.
+4. Frontend sends latitude, longitude, and accuracy to the backend.
+5. Backend verifies journey ownership and status.
+6. Backend saves a new Location record.
+7. Frontend can request and display the journey's location history.
+
+### Browser geolocation considerations
+
+Browser geolocation generally requires user permission and a secure context, such as HTTPS, except for localhost.
+
+Browser-based tracking can be interrupted when the browser is suspended or the device enters the background. Reliable continuous background tracking may require a native mobile application.
+
+# 16. SOS Workflow
+
+The intended emergency workflow is:
+
+1. User triggers SOS.
+2. Frontend attempts to obtain the current GPS coordinates.
+3. Frontend submits the coordinates to the backend.
+4. Backend saves the SOS event.
+5. Backend returns the SOS identifier and recorded information.
+6. Frontend can prepare an emergency message containing the user's location and relevant journey details.
+7. The user can share the message through an available communication application.
+
+Important limitation: Saving an SOS event does not automatically send an SMS or guarantee that an emergency contact receives the message. Actual message delivery requires a separate notification integration.
+
+If GPS is unavailable, the application should clearly distinguish a missing location from an old last-known location.
+
+# 17. API Testing Strategy
+
+Postman is used to test backend functionality independently of the frontend.
+
+Recommended test cases:
+
+### User Management
+
+- Create a user.
+- Retrieve a user.
+- Update user details.
+- Delete a user.
+- Attempt to retrieve a non-existent user.
+
+### Contact Management
+
+- Create a contact.
+- Retrieve contacts.
+- Update a contact.
+- Delete a contact.
+- Attempt to access another user's contact.
+
+### Journey Management
+
+- Create a journey.
+- Attempt to create a second active journey.
+- Retrieve a journey.
+- Retrieve all user journeys.
+- Complete a journey.
+- Cancel a journey.
+- Attempt to complete or cancel a non-active journey.
+- Attempt to delete an active journey.
+- Delete a completed journey.
+
+### Location Management
+
+- Save a GPS update.
+- Save multiple GPS updates.
+- Retrieve location history.
+- Attempt to add a location to a completed journey.
+- Attempt to access another user's journey locations.
+- Verify chronological ordering.
+- Verify Location records are deleted with their Journey.
+
+### SOS Management
+
+- Trigger SOS without a journey.
+- Trigger SOS with an owned journey.
+- Attempt to associate SOS with another user's journey.
+- Retrieve an SOS event.
+- Retrieve SOS history.
+- Verify SOS records survive Journey deletion.
+
+# 18. Development Progress
+
+Based on the development work documented so far:
+
+| Module | Progress |
+|---|---|
+| User Management | Implemented |
+| Contact Management | Implemented |
+| Journey Management | Implemented and tested |
+| Location Management | Implemented and tested in development |
+| SOS Management | Implementation drafted, final testing to be confirmed |
+| Global Exception Handling | Implemented |
+| Spring Security | Pending |
+| JWT Authentication | Pending |
+| Frontend Integration | Pending |
+| Emergency Notification Integration | Pending |
+
+# 19. Future Enhancements
+
+Potential improvements include:
+
+1. Spring Security and JWT authentication.
+2. BCrypt password hashing.
+3. Frontend development.
+4. Live GPS tracking.
+5. Map integration for displaying journey routes.
+6. Emergency contact notification integration.
+7. SMS or messaging service integration.
+8. SOS acknowledgment and resolution workflows.
+9. Journey sharing.
+10. Improved location update frequency and battery optimization.
+11. Automated testing using JUnit and Mockito.
+12. Docker-based deployment.
+13. Cloud deployment and production database configuration.
+14. API documentation using Swagger/OpenAPI.
+
+# 20. Conclusion
+
+Yagyasena is designed as a safety-focused journey tracking and emergency event management system.
+
+Its backend architecture separates user management, contact management, journey lifecycle management, GPS location history, and SOS event recording into distinct modules.
+
+The use of Java, Spring Boot, Spring Data JPA, Hibernate, and PostgreSQL provides a structured foundation for managing application data and business rules.
+
+The next major development milestone is implementing Spring Security and JWT authentication, followed by frontend integration and emergency notification functionality.
+
+The project is intended to evolve into a complete safety application with journey monitoring, location history, and emergency assistance capabilities.
