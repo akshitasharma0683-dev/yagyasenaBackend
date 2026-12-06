@@ -13,7 +13,6 @@ public interface JourneyService {
 
     List<JourneyResponseDTO> getUserJourneys(UUID userID);
 
-    JourneyResponseDTO updateJourney(UUID journeyID, UUID userID, JourneyRequestDTO dto);
 
     JourneyResponseDTO completeJourney(UUID journeyID, UUID userID);
 

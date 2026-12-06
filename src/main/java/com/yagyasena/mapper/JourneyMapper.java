@@ -1,5 +1,8 @@
 package com.yagyasena.mapper;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.stereotype.Component;
 
 import com.yagyasena.DTO.JourneyRequestDTO;
@@ -27,5 +30,15 @@ public class JourneyMapper {
 
         return response;
 
+    }
+
+    public List<JourneyResponseDTO> toResponseDtoList(List<Journey> jlst) {
+     
+        List<JourneyResponseDTO> responselst = new ArrayList<>();
+        for (Journey  i : jlst) {
+           
+           responselst.add( toResponseDTO(i));
+        }
+        return responselst;
     }
 }

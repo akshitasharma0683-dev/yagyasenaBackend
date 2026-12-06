@@ -2,9 +2,13 @@ package com.yagyasena.serviceImpl;
 
 import java.util.List;
 import java.util.UUID;
+
+import org.springframework.stereotype.Service;
+
 import com.yagyasena.DTO.JourneyRequestDTO;
 import com.yagyasena.DTO.JourneyResponseDTO;
 import com.yagyasena.exeptionHandler.JourneyAlreadyActiveException;
+import com.yagyasena.exeptionHandler.JourneyNotActiveException;
 import com.yagyasena.exeptionHandler.JourneyNotfoundException;
 import com.yagyasena.exeptionHandler.UserNotFoundException;
 import com.yagyasena.mapper.JourneyMapper;
@@ -13,19 +17,23 @@ import com.yagyasena.repository.UserRepo;
 import com.yagyasena.service.JourneyService;
 import com.yagyasena.entity.Journey;
 import com.yagyasena.entity.JourneyStatus;
+import com.yagyasena.entity.SOS;
 import com.yagyasena.entity.User;
 import com.yagyasena.exeptionHandler.AccessDeniedException;
 
+@Service
 public class JourneyServiceImpl implements JourneyService {
 
     private final JourneyRepo journeyRepo;
     private final JourneyMapper mapper;
     private final UserRepo userRepo;
+    private final SosRepo sosRepo;
 
-    public JourneyServiceImpl(JourneyRepo journeyRepo, JourneyMapper mapper, UserRepo userRepo) {
+    public JourneyServiceImpl(JourneyRepo journeyRepo, JourneyMapper mapper, UserRepo userRepo, SosRepo sosRepo) {
         this.journeyRepo = journeyRepo;
         this.mapper = mapper;
         this.userRepo = userRepo;
+        this.sosRepo = sosRepo;
     }
 
     @Override
@@ -55,32 +63,80 @@ public class JourneyServiceImpl implements JourneyService {
 
     @Override
     public List<JourneyResponseDTO> getUserJourneys(UUID userID) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getUserJourneys'");
-    }
+        userRepo.findById(userID).orElseThrow(
+                () -> new UserNotFoundException("user do not found "));
 
-    @Override
-    public JourneyResponseDTO updateJourney(UUID journeyID, UUID userID, JourneyRequestDTO dto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'updateJourney'");
+        List<Journey> jlst = journeyRepo.findByUser_UserID(userID);
+
+        return mapper.toResponseDtoList(jlst);
     }
 
     @Override
     public JourneyResponseDTO completeJourney(UUID journeyID, UUID userID) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'completeJourney'");
+
+        userRepo.findById(userID).orElseThrow(
+                () -> new UserNotFoundException("user not found "));
+
+        Journey journey = journeyRepo.findById(journeyID).orElseThrow(
+                () -> new JourneyNotfoundException("journey not found"));
+
+        if (!journey.getUser().getUserID().equals(userID)) {
+            throw new AccessDeniedException("You cannot access this journey");
+        }
+        if (journey.getStatus() != JourneyStatus.ACTIVE) {
+            throw new JourneyNotActiveException("Journey is not active");
+        }
+        journey.setStatus(JourneyStatus.COMPLETED);
+
+        Journey completedJourney = journeyRepo.save(journey);
+        return mapper.toResponseDTO(completedJourney);
     }
 
     @Override
     public JourneyResponseDTO cancelJourney(UUID journeyID, UUID userID) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'cancelJourney'");
+        userRepo.findById(userID).orElseThrow(
+                () -> new UserNotFoundException("user not found"));
+
+        Journey journey = journeyRepo.findById(journeyID).orElseThrow(
+                () -> new JourneyNotfoundException("journey not found"));
+
+        if (!journey.getUser().getUserID().equals(userID)) {
+            throw new AccessDeniedException("You cannot access this journey");
+        }
+
+        if (journey.getStatus() != JourneyStatus.ACTIVE) {
+            throw new JourneyNotActiveException("Journey Not active");
+        }
+
+        journey.setStatus(JourneyStatus.CANCELLED);
+        Journey savedJourney = journeyRepo.save(journey);
+
+        return mapper.toResponseDTO(savedJourney);
+
     }
 
     @Override
     public void deleteJourney(UUID journeyID, UUID userID) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deleteJourney'");
+        userRepo.findById(userID).orElseThrow(
+                () -> new UserNotFoundException("user not found"));
+
+        Journey journey = journeyRepo.findById(journeyID).orElseThrow(
+                () -> new JourneyNotfoundException("Journey Not Found"));
+
+        if (!journey.getUser().getUserID().equals(userID)) {
+            throw new AccessDeniedException("You cannot delete this journey");
+        }
+        if (journey.getStatus() == JourneyStatus.ACTIVE) {
+            throw new JourneyAlreadyActiveException("Compelte or cancel jouney before deleting");
+        }
+        for (SOS sos : journey.getSos()) {
+            sos.setJourney(null);
+        }
+
+        sosRepo.saveAll(journey.getSos());
+
+        journeyRepo.delete(journey);
+
     }
 
 }

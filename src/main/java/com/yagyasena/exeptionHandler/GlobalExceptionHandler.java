@@ -123,4 +123,19 @@ public ResponseEntity<ExceptionResponseDto> handleAccessDenied(
     return ResponseEntity.status(HttpStatus.FORBIDDEN)
             .body(responseObj);
 }
+
+ @ExceptionHandler(JourneyNotActiveException.class)
+public ResponseEntity<ExceptionResponseDto> handleJourneyNotActiveException(
+                JourneyNotActiveException ex, HttpServletRequest request) {
+                ExceptionResponseDto responseObj = new ExceptionResponseDto(
+                        LocalDateTime.now(),
+                        HttpStatus.CONFLICT.value(),
+                        HttpStatus.CONFLICT.getReasonPhrase(),
+                        "Journey is already active ",
+                        request.getRequestURI());
+
+    return ResponseEntity.status(HttpStatus.CONFLICT)
+            .body(responseObj);
+}
+
 }
