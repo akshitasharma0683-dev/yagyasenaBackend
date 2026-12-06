@@ -22,7 +22,7 @@ public class SOS {
     private UUID sosID;
 
     @ManyToOne
-    @JoinColumn(name = "user", nullable = false)
+    @JoinColumn(name = "userid", nullable = false)
     private User user;
 
     @ManyToOne

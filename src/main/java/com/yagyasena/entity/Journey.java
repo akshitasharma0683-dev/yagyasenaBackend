@@ -22,7 +22,7 @@ public class Journey {
     @GeneratedValue (strategy = GenerationType.UUID)
     private UUID journeyID;
     @ManyToOne 
-    @JoinColumn (name = "user")
+    @JoinColumn (name = "userid")
     private User user;
     private String destination;
     private LocalDateTime startTime;

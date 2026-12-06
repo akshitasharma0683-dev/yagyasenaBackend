@@ -4,7 +4,9 @@ import java.time.LocalDateTime;
 
 public class JourneyRequestDTO {
    private String destination;
+
    private LocalDateTime startTime;
+
    private LocalDateTime endTime;
 
    public JourneyRequestDTO() {

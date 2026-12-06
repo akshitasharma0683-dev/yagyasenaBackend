@@ -19,6 +19,8 @@ import com.yagyasena.DTO.JourneyRequestDTO;
 import com.yagyasena.DTO.JourneyResponseDTO;
 import com.yagyasena.service.JourneyService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/journey")
 public class JourneyController {
@@ -30,45 +32,45 @@ public class JourneyController {
 
     @PostMapping
     public ResponseEntity<JourneyResponseDTO> CreateJourney(@RequestParam UUID userId,
-            @RequestBody JourneyRequestDTO dto) {
+            @Valid @RequestBody JourneyRequestDTO dto) {
 
         JourneyResponseDTO response = journeyService.createJourney(userId, dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping("/{journeyID}")
-    public ResponseEntity<JourneyResponseDTO> getJourneyByID(@RequestParam UUID userid,@PathVariable UUID journeyID){
+    public ResponseEntity<JourneyResponseDTO> getJourneyByID(@RequestParam UUID userId,@PathVariable UUID journeyID){
 
-       JourneyResponseDTO response = journeyService.getJourneyById(journeyID, userid);
+       JourneyResponseDTO response = journeyService.getJourneyById(journeyID, userId);
        return ResponseEntity.ok(response);
     }
 
     @GetMapping 
-    public ResponseEntity<List<JourneyResponseDTO>> getAllJourneys(@RequestParam UUID userid){
-       List<JourneyResponseDTO> response = journeyService.getUserJourneys(userid);
+    public ResponseEntity<List<JourneyResponseDTO>> getAllJourneys(@RequestParam UUID userId){
+       List<JourneyResponseDTO> response = journeyService.getUserJourneys(userId);
        return ResponseEntity.ok(response);
        
     }
 
     @PatchMapping("/{journeyID}/complete")
-    public ResponseEntity<JourneyResponseDTO> completeJourney(@PathVariable UUID journeyID, @RequestParam UUID userID){
+    public ResponseEntity<JourneyResponseDTO> completeJourney(@PathVariable UUID journeyID, @RequestParam UUID userId){
 
-       JourneyResponseDTO response = journeyService.completeJourney(journeyID, userID);
+       JourneyResponseDTO response = journeyService.completeJourney(journeyID, userId);
        return ResponseEntity.ok(response);
 
     }
 
 @PatchMapping("/{journeyID}/cancel")
-    public ResponseEntity<JourneyResponseDTO> cancelJourney(@PathVariable UUID journeyID, @RequestParam UUID userID) {
+    public ResponseEntity<JourneyResponseDTO> cancelJourney(@PathVariable UUID journeyID, @RequestParam UUID userId) {
 
-        JourneyResponseDTO response = journeyService.cancelJourney(journeyID, userID);
+        JourneyResponseDTO response = journeyService.cancelJourney(journeyID, userId);
         return ResponseEntity.ok(response);
 
     }
 
     @DeleteMapping("/{journeyID}")
-    public ResponseEntity<Void> deleteJourney(@PathVariable UUID journeyID , @RequestParam UUID userid){
-        journeyService.deleteJourney(journeyID, userid);
+    public ResponseEntity<Void> deleteJourney(@PathVariable UUID journeyID , @RequestParam UUID userId){
+        journeyService.deleteJourney(journeyID, userId);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }

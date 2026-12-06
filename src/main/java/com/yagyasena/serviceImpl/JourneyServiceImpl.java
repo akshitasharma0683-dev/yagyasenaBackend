@@ -1,9 +1,11 @@
 package com.yagyasena.serviceImpl;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.yagyasena.DTO.JourneyRequestDTO;
 import com.yagyasena.DTO.JourneyResponseDTO;
@@ -46,7 +48,12 @@ public class JourneyServiceImpl implements JourneyService {
         }
 
         Journey journey = journeyRepo.save(mapper.toEntity(dto, user));
-        return mapper.toResponseDTO(journey);
+        journey.setstartTime(LocalDateTime.now());
+        journey.setendTime(null);
+
+        Journey savedJourney = journeyRepo.save(journey);
+        return mapper.toResponseDTO(savedJourney);
+
     }
 
     @Override
@@ -88,6 +95,7 @@ public class JourneyServiceImpl implements JourneyService {
             throw new JourneyNotActiveException("Journey is not active");
         }
         journey.setStatus(JourneyStatus.COMPLETED);
+        journey.setendTime(LocalDateTime.now());
 
         Journey completedJourney = journeyRepo.save(journey);
         return mapper.toResponseDTO(completedJourney);
@@ -110,12 +118,14 @@ public class JourneyServiceImpl implements JourneyService {
         }
 
         journey.setStatus(JourneyStatus.CANCELLED);
+        journey.setendTime(LocalDateTime.now());
+
         Journey savedJourney = journeyRepo.save(journey);
 
         return mapper.toResponseDTO(savedJourney);
 
     }
-
+@Transactional 
     @Override
     public void deleteJourney(UUID journeyID, UUID userID) {
         userRepo.findById(userID).orElseThrow(
