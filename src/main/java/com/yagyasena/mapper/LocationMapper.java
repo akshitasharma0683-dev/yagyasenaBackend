@@ -1,3 +1,4 @@
+
 package com.yagyasena.mapper;
 
 import org.springframework.stereotype.Component;
@@ -9,26 +10,29 @@ import com.yagyasena.entity.Location;
 
 @Component
 public class LocationMapper {
+
     public Location toEntity(LocationRequestDto dto, Journey journey) {
+
         Location location = new Location();
-        location.setAccuracy(dto.getAccuracy());
+
         location.setJourney(journey);
         location.setLatitude(dto.getLatitude());
-        location.setlongitude(dto.getlongitude());
+        location.setLongitude(dto.getLongitude());
+        location.setAccuracy(dto.getAccuracy());
 
         return location;
-
     }
 
-    public LocationResponseDto toResponseDto(Location location) {
+    public LocationResponseDto toDto(Location location) {
+
         LocationResponseDto response = new LocationResponseDto();
 
-        response.setAccuracy(location.getAccuracy());
+        response.setLocationID(location.getLocationID());
         response.setJourneyID(location.getJourney().getJourneyID());
-        response.setLocationID(location.getlocationID());
         response.setLatitude(location.getLatitude());
-        response.setLongitude(location.getlongitude());
-        response.setRecordedAT(location.getRecordedAT());
+        response.setLongitude(location.getLongitude());
+        response.setAccuracy(location.getAccuracy());
+        response.setRecordedAt(location.getRecordedAt());
 
         return response;
     }

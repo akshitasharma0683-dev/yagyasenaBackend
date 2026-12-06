@@ -4,25 +4,13 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class LocationResponseDto {
+
     private UUID locationID;
     private UUID journeyID;
-    private Double longitude;
     private Double latitude;
-    private LocalDateTime recordedAT;
+    private Double longitude;
     private Double accuracy;
-
-    public LocationResponseDto() {
-    }
-
-    public LocationResponseDto(UUID locationID, UUID journeyID, Double longitude, Double latitude,
-            LocalDateTime recordedAT, Double accuracy) {
-        this.locationID = locationID;
-        this.journeyID = journeyID;
-        this.longitude = longitude;
-        this.latitude = latitude;
-        this.recordedAT = recordedAT;
-        this.accuracy = accuracy;
-    }
+    private LocalDateTime recordedAt;
 
     public UUID getLocationID() {
         return locationID;
@@ -40,14 +28,6 @@ public class LocationResponseDto {
         this.journeyID = journeyID;
     }
 
-    public Double getLongitude() {
-        return longitude;
-    }
-
-    public void setLongitude(Double longitude) {
-        this.longitude = longitude;
-    }
-
     public Double getLatitude() {
         return latitude;
     }
@@ -56,12 +36,12 @@ public class LocationResponseDto {
         this.latitude = latitude;
     }
 
-    public LocalDateTime getRecordedAT() {
-        return recordedAT;
+    public Double getLongitude() {
+        return longitude;
     }
 
-    public void setRecordedAT(LocalDateTime recordedAT) {
-        this.recordedAT = recordedAT;
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
     }
 
     public Double getAccuracy() {
@@ -72,4 +52,11 @@ public class LocationResponseDto {
         this.accuracy = accuracy;
     }
 
+    public LocalDateTime getRecordedAt() {
+        return recordedAt;
+    }
+
+    public void setRecordedAt(LocalDateTime recordedAt) {
+        this.recordedAt = recordedAt;
+    }
 }
