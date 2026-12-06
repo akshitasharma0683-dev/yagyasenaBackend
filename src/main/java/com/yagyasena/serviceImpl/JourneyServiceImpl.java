@@ -13,6 +13,7 @@ import com.yagyasena.exeptionHandler.JourneyNotfoundException;
 import com.yagyasena.exeptionHandler.UserNotFoundException;
 import com.yagyasena.mapper.JourneyMapper;
 import com.yagyasena.repository.JourneyRepo;
+import com.yagyasena.repository.SosRepo;
 import com.yagyasena.repository.UserRepo;
 import com.yagyasena.service.JourneyService;
 import com.yagyasena.entity.Journey;
